@@ -5,367 +5,330 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manual Técnico Tornado 1.4 - ZICO</title>
     
-    <!-- CONFIGURAÇÃO PWA (MODO APP) -->
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#0a0b10">
-    <link rel="manifest" id="manifest-placeholder">
-    
-    <!-- ÍCONES E FONTES -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
     
     <style>
-        /* --- DESIGN SYSTEM (IDENTIDADE VISUAL) --- */
+        /* --- DESIGN SYSTEM UNIFICADO (DEEP DARK) --- */
         :root {
-            --bg-body: #0a0b10;
-            --bg-sidebar: #051626;
-            --bg-card: #14181f;
-            --accent: #64ffda; /* Ciano Neon */
-            --whatsapp: #25d366; /* Verde Whats */
-            --text-main: #b0b8c8;
+            --bg-body: #05080a;      
+            --bg-sidebar: #081017;   
+            --bg-card: #0d161f;      
+            --accent: #64ffda;       /* Ciano Neon */
+            --whatsapp: #25d366;
+            --text-main: #94a3b8;
             --text-white: #e6f1ff;
             --border: #1e2d3d;
-            --gradient: linear-gradient(180deg, rgba(5,22,38,1) 0%, rgba(5,22,38,0) 100%);
             --danger: #ff5252;
             --warning: #ffca28;
         }
 
-        /* --- CONFIGURAÇÕES DE LAYOUT E RESPONSIVIDADE --- */
-        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
-            line-height: 1.7;
-        }
-
-        /* SCROLLBAR PERSONALIZADA */
-        ::-webkit-scrollbar { width: 10px; }
+        /* --- SCROLLBAR PERSONALIZADA (TEMA NEON) --- */
+        * { scrollbar-width: thin; scrollbar-color: var(--accent) var(--bg-body); }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-body); }
-        ::-webkit-scrollbar-thumb { background: #1e2d3d; border-radius: 5px; border: 2px solid var(--bg-body); }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--border); 
+            border-radius: 10px; 
+            border: 2px solid var(--bg-body);
+        }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 
-        /* --- SIDEBAR (MENU LATERAL) --- */
-        .sidebar {
-            width: 340px;
-            background-color: var(--bg-sidebar);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            z-index: 2000;
-            box-shadow: 10px 0 30px rgba(0,0,0,0.5);
-            flex-shrink: 0;
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .brand {
-            padding: 40px 20px;
-            background: var(--gradient);
-            border-bottom: 1px solid var(--border);
-            text-align: center;
-        }
-        .brand h1 { 
-            color: var(--text-white); font-size: 1.8rem; font-weight: 800; 
-            letter-spacing: 1px; margin-bottom: 5px; text-transform: uppercase;
-            text-shadow: 0 0 15px rgba(100, 255, 218, 0.4);
-        }
-        .brand span { 
-            color: var(--accent); font-size: 0.9rem; font-weight: 700; 
-            text-transform: uppercase; letter-spacing: 3px; margin-top: 8px;
-            display: inline-block; border: 1px solid var(--accent); 
-            padding: 5px 12px; border-radius: 4px; background: rgba(100, 255, 218, 0.05);
-        }
-
-        .nav-scroll { flex: 1; overflow-y: auto; padding: 20px 0; }
+        * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
         
-        .nav-divider {
-            color: #5d748a; font-weight: bold; margin-top: 25px; margin-bottom: 5px; 
-            padding-left: 25px; font-size: 0.75rem; letter-spacing: 1px; pointer-events: none; 
-            border-bottom: 1px solid #1e2d3d; padding-bottom: 5px;
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            background-color: var(--bg-body); 
+            color: var(--text-main); 
+            display: flex; 
+            height: 100vh; 
+            overflow: hidden; 
         }
 
-        .nav-item {
-            display: flex; align-items: center; padding: 12px 25px;
-            color: var(--text-main); text-decoration: none; font-size: 0.9rem;
-            transition: 0.2s; border-left: 3px solid transparent;
+        /* --- SIDEBAR --- */
+        .sidebar { 
+            width: 320px; 
+            background: var(--bg-sidebar); 
+            border-right: 1px solid var(--border); 
+            display: flex; 
+            flex-direction: column; 
+            z-index: 2000; 
+            transition: 0.3s;
         }
-        .nav-item:hover, .nav-item.active {
-            background: rgba(100, 255, 218, 0.05); color: var(--accent); border-left-color: var(--accent);
+        .brand { padding: 30px 20px; text-align: center; border-bottom: 1px solid var(--border); }
+        .brand h1 { color: #fff; font-size: 1.3rem; letter-spacing: 2px; text-transform: uppercase; }
+        .brand span { 
+            color: var(--accent); border: 1px solid var(--accent); 
+            padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; 
+            display: inline-block; margin-top: 8px; font-weight: bold; 
         }
-        .nav-item i { margin-right: 12px; font-size: 1.2rem; }
+        
+        .search-container { padding: 20px; position: relative; }
+        .search-input { 
+            width: 100%; padding: 12px 40px; 
+            background: rgba(0,0,0,0.3); border: 1px solid var(--border); 
+            border-radius: 8px; color: #fff; outline: none; 
+        }
+        .search-icon { position: absolute; left: 32px; top: 34px; color: #5d748a; }
 
-        /* PESQUISA */
-        .search-container { padding: 20px 20px 0 20px; position: relative; }
-        .search-input {
-            width: 100%; padding: 12px 15px 12px 40px; 
-            background: rgba(255,255,255,0.05); border: 1px solid var(--border);
-            border-radius: 6px; color: var(--text-white); font-family: inherit; font-size: 0.9rem;
-            outline: none; transition: 0.3s;
+        .nav-scroll { flex: 1; overflow-y: auto; padding-bottom: 40px; }
+        .nav-divider { padding: 20px 25px 5px; font-size: 0.7rem; color: #5d748a; text-transform: uppercase; font-weight: bold; }
+        .nav-item { 
+            display: flex; align-items: center; padding: 12px 25px; 
+            color: var(--text-main); text-decoration: none; font-size: 0.85rem; 
+            border-left: 3px solid transparent; transition: 0.2s; 
         }
-        .search-input:focus {
-            border-color: var(--accent); background: rgba(100, 255, 218, 0.05);
-            box-shadow: 0 0 15px rgba(100, 255, 218, 0.1);
-        }
-        .search-icon { position: absolute; left: 32px; top: 32px; color: #5d748a; font-size: 1.2rem; pointer-events: none; }
-        .highlight-text { background-color: rgba(100, 255, 218, 0.3); color: #fff; border-radius: 2px; padding: 0 2px; }
+        .nav-item:hover, .nav-item.active { background: rgba(100, 255, 218, 0.05); color: var(--accent); border-left-color: var(--accent); }
+        .nav-item i { margin-right: 12px; font-size: 1.1rem; }
 
         /* --- CONTEÚDO PRINCIPAL --- */
-        .main-content {
-            flex: 1; overflow-y: auto; padding: 60px;
-            background-image: radial-gradient(circle at 5% 5%, #112240 0%, var(--bg-body) 40%);
-            position: relative; overflow-x: hidden;
-        }
+        .main-content { flex: 1; overflow-y: auto; padding: 40px; position: relative; }
+        .container { max-width: 1250px; margin: 0 auto; }
+        
+        h2 { font-size: 1.5rem; color: #fff; margin: 50px 0 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; display: flex; align-items: center; gap: 12px; }
+        h2 i { color: var(--accent); }
+        h3 { color: var(--accent); margin: 25px 0 10px; font-size: 1.1rem; text-transform: uppercase; }
 
-        /* MARCA D'ÁGUA ZICO (HORIZONTAL) */
-        .main-content::before {
-            content: "ZICO"; position: fixed; top: 50%; left: 50%; 
-            transform: translate(-50%, -50%); font-size: 25vw; font-weight: 900; 
-            color: rgba(255, 255, 255, 0.04); pointer-events: none; z-index: 0; 
-            font-family: 'Arial Black', sans-serif; white-space: nowrap;
-        }
+        .data-card { background: var(--bg-card); border: 1px solid var(--border); padding: 25px; border-radius: 12px; margin-bottom: 25px; line-height: 1.6; }
+        .img-wrapper { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 20px 0; background: #000; }
+        .img-wrapper img { width: 100%; display: block; }
 
-        .container { max-width: 1000px; margin: 0 auto; padding-bottom: 150px; position: relative; z-index: 1; }
-
-        /* --- TIPOGRAFIA --- */
-        h1.page-title { font-size: 2.5rem; color: var(--text-white); margin-bottom: 10px; border-left: 4px solid var(--accent); padding-left: 20px; text-transform: uppercase; }
-        h2 { font-size: 1.8rem; color: var(--text-white); margin: 80px 0 30px; border-bottom: 1px solid var(--border); padding-bottom: 10px; display: flex; align-items: center; }
-        h2 i { color: var(--accent); margin-right: 15px; }
-        h3 { font-size: 1.3rem; color: var(--accent); margin: 40px 0 15px; font-weight: 600; }
-        p, li { margin-bottom: 15px; color: #c0c7d6; text-align: justify; }
-        strong { color: #fff; }
-
-        /* --- IMAGENS (Lightbox Ready) --- */
-        .img-wrapper {
-            position: relative; margin: 60px auto; width: 50%; 
-            opacity: 0; transform: translateY(60px) scale(0.95);
-            transition: opacity 2.5s ease-out, transform 2.5s cubic-bezier(0.2, 1, 0.3, 1);
+        /* --- TRANSMISSÃO / ROLO DUPLO LADO A LADO --- */
+        .transmission-layout { 
+            display: grid; 
+            grid-template-columns: 1.1fr 0.9fr; 
+            gap: 20px; 
+            margin-top: 20px;
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            margin-bottom: 40px;
         }
-        .img-wrapper.visible { opacity: 1; transform: translateY(0) scale(1); }
-        .img-wrapper img {
-            width: 100%; display: block; cursor: zoom-in;
-            -webkit-mask-image: radial-gradient(circle, black 40%, transparent 100%);
-            mask-image: radial-gradient(circle, black 40%, transparent 100%);
-            transition: transform 2s ease, -webkit-mask-image 2s ease;
+        .diagram-box { 
+            background: #000; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center; overflow: hidden;
         }
-        .img-wrapper:hover img {
-            transform: scale(1.05);
-            -webkit-mask-image: radial-gradient(circle, black 60%, transparent 100%);
-            mask-image: radial-gradient(circle, black 60%, transparent 100%);
+        .diagram-img { 
+            width: 100%; height: auto; mix-blend-mode: screen; 
+            filter: invert(1) contrast(1.1) brightness(1.1);
         }
+        .table-side { max-height: 750px; overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 8px; }
 
         /* --- TABELAS --- */
-        .table-responsive { overflow-x: auto; margin: 30px 0; border-radius: 8px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
-        table { width: 100%; border-collapse: collapse; background: var(--bg-card); min-width: 800px; }
-        th, td { padding: 18px 20px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.95rem; color: #b0b8c8; vertical-align: middle; }
-        th { background: #0d1f30; color: var(--accent); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; font-weight: 700; }
-        tr:hover { background: rgba(255,255,255,0.02); }
-
-        /* BOTÃO COTAR WHATSAPP (NAS TABELAS) */
-        .btn-cotar {
-            background-color: transparent; border: 1px solid var(--whatsapp); color: var(--whatsapp);
-            padding: 6px 12px; border-radius: 4px; font-size: 0.85rem; font-weight: bold;
-            text-decoration: none; display: inline-flex; align-items: center; gap: 5px; transition: 0.2s;
+        .table-responsive { overflow-x: auto; margin: 20px 0; border-radius: 12px; border: 1px solid var(--border); }
+        table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+        th { background: #0a131a; color: var(--accent); padding: 15px; text-align: left; position: sticky; top: 0; z-index: 10; font-size: 0.7rem; border-bottom: 1px solid var(--border); }
+        td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); color: #c0c7d6; }
+        tr:hover { background: rgba(100, 255, 218, 0.03); }
+        .qty-cell { text-align: center; font-weight: bold; color: var(--accent); background: rgba(0,0,0,0.1); }
+        .code-cell { font-family: monospace; font-weight: bold; color: var(--text-white); }
+        
+        /* BOTÃO COTAR */
+        .btn-cotar { 
+            border: 1px solid var(--whatsapp); color: var(--whatsapp); padding: 4px 8px; 
+            border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.65rem;
+            display: inline-flex; align-items: center; gap: 4px; transition: 0.2s;
         }
-        .btn-cotar:hover { background-color: var(--whatsapp); color: #000; }
+        .btn-cotar:hover { background: var(--whatsapp); color: #000; }
 
-        /* --- ACORDEÃO (DIAGNÓSTICO) --- */
-        .accordion {
-            background-color: var(--bg-card); color: var(--text-white); cursor: pointer; padding: 20px 25px; width: 100%;
-            text-align: left; border: none; outline: none; transition: 0.3s; border-bottom: 1px solid var(--border);
-            font-size: 1rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center;
-        }
-        .accordion:hover, .accordion.active { background-color: rgba(100, 255, 218, 0.05); color: var(--accent); }
-        .accordion i { transition: transform 0.3s; }
-        .accordion.active i { transform: rotate(180deg); }
-        .panel { padding: 0 30px; background-color: #0e1217; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; border-left: 2px solid var(--accent); }
+        .alert-danger { background: rgba(255, 82, 82, 0.1); border-left: 5px solid var(--danger); color: #ff8a8a; padding: 20px; border-radius: 8px; margin: 20px 0; }
 
-        /* --- CARTÕES DE DADOS --- */
-        .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 40px; }
-        .data-card { background: rgba(100, 255, 218, 0.03); border: 1px solid var(--border); padding: 20px; border-radius: 6px; }
-        .data-card strong { color: var(--accent); display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
-        .data-card span { color: var(--text-white); font-size: 1rem; }
+        .mobile-toggle { display: none; position: fixed; top: 15px; right: 15px; z-index: 4000; background: var(--accent); border: none; padding: 10px; border-radius: 5px; cursor: pointer; color: #000; }
 
-        /* --- BOTÃO FLUTUANTE SUPORTE --- */
-        .btn-whatsapp-float {
-            position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px;
-            background-color: var(--whatsapp); color: #FFF; border-radius: 50%;
-            display: flex; justify-content: center; align-items: center; text-decoration: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5); z-index: 2000; border: 2px solid rgba(255,255,255,0.2);
-            transition: transform 0.3s;
-        }
-        .btn-whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 0 25px rgba(37, 211, 102, 0.7); }
-
-        /* --- BOTÃO VOLTAR AO TOPO --- */
-        #backToTop {
-            position: fixed; bottom: 110px; right: 30px; /* Acima do Whats */
-            background: var(--bg-card); border: 1px solid var(--accent); color: var(--accent);
-            width: 40px; height: 40px; border-radius: 50%; display: flex; 
-            justify-content: center; align-items: center; cursor: pointer;
-            opacity: 0; transition: 0.3s; pointer-events: none; z-index: 1500;
-        }
-        #backToTop.show { opacity: 1; pointer-events: all; }
-
-        /* --- MOBILE --- */
-        .mobile-toggle {
-            display: none; position: fixed; top: 15px; right: 15px; z-index: 5000;
-            background: var(--accent); color: #000; border: none; padding: 10px;
-            border-radius: 5px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-        }
-        .sidebar-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1500; backdrop-filter: blur(3px); }
-
-        @media (max-width: 900px) {
-            .mobile-toggle { display: block; }
-            .sidebar { position: fixed; height: 100%; transform: translateX(-100%); }
+        @media (max-width: 1100px) {
+            .transmission-layout { grid-template-columns: 1fr; }
+            .sidebar { position: fixed; transform: translateX(-100%); height: 100%; width: 300px; }
             .sidebar.open { transform: translateX(0); }
-            .sidebar-overlay.active { display: block; }
-            .main-content { padding: 80px 20px 20px 20px; }
-            .img-wrapper { width: 90%; }
-        }
-
-        /* --- IMPRESSÃO (LIMPEZA TOTAL) --- */
-        @media print {
-            body { background: #fff !important; color: #000 !important; display: block; overflow: visible; }
-            .sidebar, .mobile-toggle, .search-container, #lightbox, #backToTop, .btn-cotar, .btn-whatsapp-float, #install-container { display: none !important; }
-            .main-content { padding: 0 !important; background: none !important; }
-            .main-content::before { display: none !important; }
-            .container { max-width: 100% !important; }
-            h1, h2, h3 { color: #000 !important; border-color: #000 !important; }
-            p, li, td, th { color: #000 !important; }
-            .data-card, table, th, td { border: 1px solid #000 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
-            .panel { max-height: none !important; display: block !important; margin-bottom: 20px; border-bottom: 1px solid #ccc; }
-            .accordion i { display: none; }
-            .img-wrapper { opacity: 1 !important; transform: none !important; width: 60% !important; margin: 20px auto; }
-            .img-wrapper img { mask-image: none !important; -webkit-mask-image: none !important; border: 1px solid #ccc; }
-            section { page-break-inside: avoid; }
+            .mobile-toggle { display: block; }
+            .main-content { padding: 80px 20px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- LIGHTBOX (ZOOM IMAGEM) -->
-    <div id="lightbox" onclick="this.style.display='none'">
-        <span id="lightbox-close">&times;</span>
-        <img id="lightbox-img" src="">
-    </div>
+    <button class="mobile-toggle" onclick="toggleMenu()"><i class="material-icons-round">menu</i></button>
 
-    <!-- OVERLAY MOBILE -->
-    <div class="sidebar-overlay" onclick="toggleMenu()"></div>
-
-    <!-- BOTÃO MENU MOBILE -->
-    <button class="mobile-toggle" onclick="toggleMenu()">
-        <i class="material-icons-round">menu</i>
-    </button>
-
-    <!-- SIDEBAR DE NAVEGAÇÃO -->
     <nav class="sidebar">
-        <div class="brand">
-            <h1>TORNOARIA ZICO</h1>
-            <span>Manual Técnico</span>
-        </div>
-
+        <div class="brand"><h1>TORNOARIA ZICO</h1><span>Manual Tornado 1.4</span></div>
         <div class="search-container">
             <i class="material-icons-round search-icon">search</i>
             <input type="text" id="searchInput" class="search-input" placeholder="Buscar no manual..." onkeyup="searchManual()">
         </div>
-
         <div class="nav-scroll">
-            <a href="#capa" class="nav-item active" onclick="closeMenuMobile()"><i class="material-icons-round">home</i> Capa / Dados</a>
-            
-            <div class="nav-divider">MÓDULOS PRINCIPAIS</div>
-            <!-- ADICIONE SEUS LINKS AQUI -->
-            <a href="#modulo1" class="nav-item" onclick="closeMenuMobile()">1. Nome do Módulo 1</a>
-            <a href="#modulo2" class="nav-item" onclick="closeMenuMobile()">2. Nome do Módulo 2</a>
-            <a href="#modulo3" class="nav-item" onclick="closeMenuMobile()">3. Nome do Módulo 3</a>
-            
-            <div class="nav-divider">MANUTENÇÃO</div>
-            <a href="#tabelas" class="nav-item" onclick="closeMenuMobile()">Tabelas de Peças</a>
-            <a href="#lubrificacao" class="nav-item" onclick="closeMenuMobile()">Plano de Lubrificação</a>
-            
-            <div class="nav-divider">SEGURANÇA</div>
-            <a href="#seguranca" class="nav-item" onclick="closeMenuMobile()">Segurança NR-12</a>
+            <a href="#capa" class="nav-item active"><i class="material-icons-round">home</i> Capa</a>
+            <div class="nav-divider">DESENHOS TÉCNICOS</div>
+            <a href="#transmissao" class="nav-item"><i class="material-icons-round">account_tree</i> Transmissão (35 Itens)</a>
+            <a href="#rolo-duplo" class="nav-item"><i class="material-icons-round">settings_input_component</i> Conjunto Rolo Duplo</a>
+            <div class="nav-divider">REGULAGENS</div>
+            <a href="#regulagem-tecnica" class="nav-item"><i class="material-icons-round">architecture</i> Faca e Carro</a>
+            <a href="#alinhamento" class="nav-item"><i class="material-icons-round">straighten</i> Alinhamento e Bitola</a>
+            <a href="#centrador" class="nav-item"><i class="material-icons-round">center_focus_strong</i> Centrador e Derrubador</a>
+            <div class="nav-divider">LISTA INTEGRAL</div>
+            <a href="#lista-geral" class="nav-item"><i class="material-icons-round">format_list_bulleted</i> Todas as Peças (100+)</a>
+            <a href="#seguranca" class="nav-item"><i class="material-icons-round">verified_user</i> Segurança NR-12</a>
         </div>
     </nav>
 
-    <!-- CONTEÚDO PRINCIPAL -->
     <main class="main-content">
         <div class="container">
             
             <!-- CAPA -->
             <section id="capa">
-                <h1 class="page-title">Manual de Instruções</h1>
-                <h2>Linha de Laminação Tornado 1.4</h2>
-
-                <div class="img-wrapper visible">
-                    <!-- TROQUE O NOME DA IMAGEM DA CAPA AQUI -->
-                    <img src="imagens/capa.jpg" onclick="openLightbox(this)" alt="Foto da Máquina">
+                <h1 style="color:#fff; font-size: 2.8rem; margin-bottom: 10px;">Tornado 1.4</h1>
+                <p style="color:var(--accent); font-weight: bold; letter-spacing: 2px;">LINHA DE LAMINAÇÃO - COMPENSADOS FCOMP</p>
+                <div class="img-wrapper"><img src="imagens/capa.jpg" alt="Capa Tornado 1.4"></div>
+                <div class="data-card">
+                    <strong>CLIENTE:</strong> COMPENSADOS FCOMP<br>
+                    <strong>FABRICANTE:</strong> TORNOARIA ZICO LTDA<br>
+                    <strong>ANO / VERSÃO:</strong> 2025 / V1.0
                 </div>
+            </section>
 
-                <div class="data-grid">
-                    <div class="data-card">
-                        <strong>Cliente</strong>
-                        <span>COMPENSADOS FCOMP</span>
-                    </div>
-                    <div class="data-card">
-                        <strong>Fabricante</strong>
-                        <span>TORNOARIA ZICO LTDA</span>
-                    </div>
-                    <div class="data-card">
-                        <strong>Modelo</strong>
-                        <span>Tornado 1.4</span>
-                    </div>
-                    <div class="data-card">
-                        <strong>Ano / Versão</strong>
-                        <span>2025</span>
+            <!-- SISTEMA DE TRANSMISSÃO -->
+            <section id="transmissao">
+                <h2><i class="material-icons-round">account_tree</i> Sistema de Transmissão</h2>
+                <div class="transmission-layout">
+                    <div class="diagram-box"><img src="imagens/transmissao.jpg" class="diagram-img" alt="Desenho Transmissão"></div>
+                    <div class="table-side">
+                        <table>
+                            <thead>
+                                <tr><th>ITEM</th><th>DESCRIÇÃO</th><th class="qty-cell">QTD</th><th>AÇÃO</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>01</td><td>Retentor 80 x 110 x 12</td><td class="qty-cell">06</td><td><a href="https://wa.me/5547991866317?text=Cotar: Retentor 80x110x12" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>02</td><td>Retentor 70 x 110 x 10</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Retentor 70x110x10" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>03</td><td>Rolamento 22214 C3</td><td class="qty-cell">04</td><td><a href="https://wa.me/5547991866317?text=Cotar: Rolamento 22214" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>04</td><td>Calço 20mm</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Calço 20mm" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>05</td><td>Arruela ARR2770</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Arruela ARR2770" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>06</td><td>Tampa mancai MT2770</td><td class="qty-cell">04</td><td><a href="https://wa.me/5547991866317?text=Cotar: Tampa Mancal MT2770" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>07</td><td>Mancal MT2770.A</td><td class="qty-cell">04</td><td><a href="https://wa.me/5547991866317?text=Cotar: Mancal MT2770.A" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>08</td><td>Engrenagem 2.80.22 EETRD 2770</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem 2.80.22" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>09</td><td>Anel fix. 65 x 95</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Anel fix 65x95" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>10</td><td>Engrenagem 2.80.16 ETRD2770</td><td class="qty-cell">06</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem ETRD2770" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>11</td><td>Acoplamento principal GR214</td><td class="qty-cell">01</td><td><a href="https://wa.me/5547991866317?text=Cotar: Acoplamento GR214" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>12</td><td>Engrenagem 2.2.60.23</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem 2.2.60.23" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>13</td><td>Engrenagem 2.2.60.115</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem 2.2.60.115" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>14</td><td>Engrenagem 2.80.22 EEARD2770</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem 2.80.22" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>15</td><td>Engrenagem 2.80.24 EEAT15725</td><td class="qty-cell">01</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem EEAT15725" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>16</td><td>Engrenagem 2.80.21 EETC15725.1</td><td class="qty-cell">01</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem EETC15725.1" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>17</td><td>Anel fix. 50 x 80</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Anel fix 50x80" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>18</td><td>Mancal SN 513</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Mancal SN 513" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>19</td><td>Vedação mancai TSNG 513</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: TSNG 513" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>20</td><td>Bucha de fixação H313</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Bucha H313" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>21</td><td>Anel espaçador R22213 / SN513</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Espaçador SN513" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>22</td><td>Rolamento 22213 K C3</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Rolamento 22213" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>23</td><td>Mancal SN 511</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Mancal SN 511" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>24</td><td>Vedação mancai TSNG 511</td><td class="qty-cell">05</td><td><a href="https://wa.me/5547991866317?text=Cotar: TSNG 511" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>25</td><td>Bucha de fixação H311</td><td class="qty-cell">05</td><td><a href="https://wa.me/5547991866317?text=Cotar: Bucha H311" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>26</td><td>Anel espaçador R22211 / SN511</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Espaçador SN511" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>27</td><td>Rolamento 22211 K C3</td><td class="qty-cell">05</td><td><a href="https://wa.me/5547991866317?text=Cotar: Rolamento 22211" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>28</td><td>Engrenagem 2.80.18 EETCR15725</td><td class="qty-cell">01</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem EETCR15725" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>29</td><td>Engrenagem 2.80.19 EECT 15725</td><td class="qty-cell">01</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem EECT15725" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>30</td><td>Engrenagem 3.60.15 ECR15725</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem ECR15725" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>31</td><td>Engrenagem 3.60.17 EDETCR 15725</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem EDETCR" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>32</td><td>Bucha engrenagem</td><td class="qty-cell">02</td><td><a href="https://wa.me/5547991866317?text=Cotar: Bucha Engrenagem" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>33</td><td>Tampa mancai transmissão</td><td class="qty-cell">03</td><td><a href="https://wa.me/5547991866317?text=Cotar: Tampa Mancal Transmissão" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>34</td><td>Mancal transmissão 22690.130</td><td class="qty-cell">03</td><td><a href="https://wa.me/5547991866317?text=Cotar: Mancal 22690.130" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>35</td><td>Anel fix. 60 x 90</td><td class="qty-cell">01</td><td><a href="https://wa.me/5547991866317?text=Cotar: Anel fix 60x90" class="btn-cotar">Cotar</a></td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </section>
 
-            <!-- EXEMPLE DE MÓDULO (COPIE E COLE PARA CRIAR NOVOS) -->
-            <section id="modulo1">
-                <h2><i class="material-icons-round">settings</i> 1. Título do Módulo</h2>
-                <p>Escreva aqui a descrição do funcionamento deste módulo. Explique para que ele serve e como opera.</p>
-                
-                <div class="img-wrapper">
-                    <!-- COLOQUE A FOTO DO MÓDULO AQUI -->
-                    <img src="imagens/exemplo_modulo.jpg" onclick="openLightbox(this)" alt="Imagem do Módulo">
-                </div>
-
-                <h3>Diagnóstico de Falhas</h3>
-                <!-- EXEMPLO DE ACORDEÃO -->
-                <div class="accordion" onclick="toggle(this)">O equipamento não liga <i class="material-icons-round">expand_more</i></div>
-                <div class="panel">
-                    <p><strong>Causa:</strong> Falta de energia ou disjuntor desarmado.<br>
-                    <strong>Ação:</strong> Verificar o painel elétrico principal.</p>
+            <!-- CONJUNTO ROLO DUPLO -->
+            <section id="rolo-duplo">
+                <h2><i class="material-icons-round">settings_input_component</i> Montagem de Conjunto Rolo Duplo</h2>
+                <div class="transmission-layout">
+                    <div class="diagram-box"><img src="imagens/rolo_duplo.jpg" class="diagram-img" alt="Conjunto Rolo Duplo"></div>
+                    <div class="table-side">
+                        <table>
+                            <thead>
+                                <tr><th>ITEM</th><th>DESCRIÇÃO / CÓDIGO</th><th class="qty-cell">QTD</th><th>AÇÃO</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>01</td><td>MRD610.A - Mancal TORNADO</td><td class="qty-cell">8</td><td><a href="https://wa.me/5547991866317?text=Cotar: Mancal MRD610.A" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>02</td><td>PRD610.2 - Ponteira rolo duplo</td><td class="qty-cell">4</td><td><a href="https://wa.me/5547991866317?text=Cotar: Ponteira PRD610.2" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>03</td><td>RDC610 - Rolo</td><td class="qty-cell">4</td><td><a href="https://wa.me/5547991866317?text=Cotar: RDC610 Rolo" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>04</td><td>Rolamento 22214 C3</td><td class="qty-cell">8</td><td><a href="https://wa.me/5547991866317?text=Cotar: Rolamento 22214 C3" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>05</td><td>22690.150 - Vedador lateral</td><td class="qty-cell">12</td><td><a href="https://wa.me/5547991866317?text=Cotar: Vedador lateral 150" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>06</td><td>22690.151 - Vedador central</td><td class="qty-cell">4</td><td><a href="https://wa.me/5547991866317?text=Cotar: Vedador central 151" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>07</td><td>AN2770 - Calço rolos transmissão</td><td class="qty-cell">4</td><td><a href="https://wa.me/5547991866317?text=Cotar: Calço AN2770" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>08</td><td>ETRD2770 - Engrenagem transmissão</td><td class="qty-cell">4</td><td><a href="https://wa.me/5547991866317?text=Cotar: Engrenagem ETRD2770" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>09</td><td>ARR2770 - Arruela ponta eixos</td><td class="qty-cell">4</td><td><a href="https://wa.me/5547991866317?text=Cotar: Arruela ARR2770" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>10</td><td>Anel elastico i125</td><td class="qty-cell">16</td><td><a href="https://wa.me/5547991866317?text=Cotar: Anel elastico i125" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>11</td><td>Anel oring 28 x 21 x 3,5mm</td><td class="qty-cell">12</td><td><a href="https://wa.me/5547991866317?text=Cotar: Anel oring 28x21" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>12</td><td>Chaveta 20 x 60mm</td><td class="qty-cell">4</td><td><a href="https://wa.me/5547991866317?text=Cotar: Chaveta 20x60" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>13</td><td>Parafuso allen 16 x 40</td><td class="qty-cell">4</td><td><a href="https://wa.me/5547991866317?text=Cotar: Parafuso Allen 16x40" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>14</td><td>Parafuso allen M12 x 40</td><td class="qty-cell">24</td><td><a href="https://wa.me/5547991866317?text=Cotar: Parafuso Allen M12" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>15</td><td>Parafuso allen M20 x 70</td><td class="qty-cell">16</td><td><a href="https://wa.me/5547991866317?text=Cotar: Parafuso Allen M20" class="btn-cotar">Cotar</a></td></tr>
+                                <tr><td>16</td><td>Arruela usinada Ø40 x 21 x 6</td><td class="qty-cell">16</td><td><a href="https://wa.me/5547991866317?text=Cotar: Arruela usinada D40" class="btn-cotar">Cotar</a></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 
-            <!-- EXEMPLO DE TABELA DE PEÇAS (COM BOTÃO WHATSAPP) -->
-            <section id="tabelas">
-                <h2>Tabelas de Peças</h2>
+            <!-- REGULAGENS TRANSCRIÇÃO -->
+            <section id="regulagem-tecnica">
+                <h2><i class="material-icons-round">architecture</i> Faca e Carro</h2>
+                <div class="data-card">
+                    <h3>Regulagem da Faca</h3>
+                    <p>Faca pré-definida com <strong>ângulo de 20°</strong> e medida de <strong>46,8 mm</strong>. Para laminação firme, reduza a medida da faca, aumentando o "peito" da mesma no corte.</p>
+                    
+                    <h3>Ângulo Fixa</h3>
+                    <p>O carro possui regulagem de 2,5° positivo e negativo. Cada 2,5° equivale a <strong>6,25 voltas</strong> no parafuso de regulagem.</p>
+                </div>
+            </section>
+
+            <section id="alinhamento">
+                <h2><i class="material-icons-round">straighten</i> Alinhamento e Bitola</h2>
+                <div class="data-card">
+                    <h3>Alinhamento da Lâmina (Eixo 1)</h3>
+                    <p>Procedimento realizado pelo acoplamento. Caso a tora corra para o lado do operador, rotacionar o diferencial no sentido anti-horário (visto do operador) alguns dentes após abrir o acoplamento.</p>
+                    
+                    <h3>Bitola (Eixo 2)</h3>
+                    <p>Ajuste entre o contra rolo e a faca. Feito no acoplamento do lado do operador (lado livre). Afrouxe os parafusos e rotacione o eixo conforme necessário para paralelismo.</p>
+                </div>
+            </section>
+
+            <section id="centrador">
+                <h2><i class="material-icons-round">center_focus_strong</i> Centradores e Derrubador</h2>
+                <div class="data-card">
+                    <h3>Derrubador de Roletes</h3>
+                    <ul>
+                        <li><strong>01:</strong> 1,6mm a 2,4mm</li>
+                        <li><strong>02:</strong> 1,3mm a 1,6mm</li>
+                        <li><strong>03:</strong> 0,8mm a 1,3mm</li>
+                        <li><strong>04:</strong> FIXO (Sem derrubar)</li>
+                        <li><strong>05:</strong> 2,5mm a 3,5mm</li>
+                    </ul>
+                    <div class="alert-danger">AVISO: Nunca acione o centrador de toras durante o trabalho de laminação.</div>
+                </div>
+            </section>
+
+            <!-- LISTA GERAL DE PEÇAS (INTEGRAL) -->
+            <section id="lista-geral">
+                <h2><i class="material-icons-round">format_list_bulleted</i> Lista Geral de Componentes</h2>
                 <div class="table-responsive">
-                    <table>
+                    <table id="tableGeral">
                         <thead>
-                            <tr>
-                                <th>Componente</th>
-                                <th>Especificação</th>
-                                <th>Qtd.</th>
-                                <th>Ação</th>
-                            </tr>
+                            <tr><th>CÓDIGO</th><th>PRODUTO / DESCRIÇÃO</th><th class="qty-cell">QTDE</th><th>AÇÃO</th></tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Nome da Peça</td>
-                                <td>Especificação Técnica</td>
-                                <td>1</td>
-                                <!-- O LINK ABAIXO MANDA PARA O VENDEDOR (FINAL 6317) -->
-                                <td><a href="https://wa.me/5547991866317?text=Olá, orçamento para: Nome da Peça" target="_blank" class="btn-cotar"><i class="material-icons-round">shopping_cart</i> Cotar</a></td>
-                            </tr>
-                            <!-- ADICIONE MAIS LINHAS AQUI -->
+                            <tr><td class="code-cell">025124</td><td>ACOPLAMENTO A 1010 GM52 METALFLEX</td><td class="qty-cell">2</td><td><a href="https://wa.me/5547991866317?text=Cotar: 025124" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">021950</td><td>ACOPLAMENTO GR 214</td><td class="qty-cell">1</td><td><a href="https://wa.me/5547991866317?text=Cotar: 021950" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">024899</td><td>ACOPLAMENTO MSN 145</td><td class="qty-cell">1</td><td><a href="https://wa.me/5547991866317?text=Cotar: 024899" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">026341</td><td>CILINDRO HIDRAULICO RHINO R8 5036M5</td><td class="qty-cell">2</td><td><a href="https://wa.me/5547991866317?text=Cotar: 026341" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">026340</td><td>CILINDRO HIDRAULICO RHINO SC 050M7</td><td class="qty-cell">5</td><td><a href="https://wa.me/5547991866317?text=Cotar: 026340" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">026366</td><td>CILINDRO PNEUMATICO 80 X 550 ISO 15552</td><td class="qty-cell">2</td><td><a href="https://wa.me/5547991866317?text=Cotar: 026366" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">---</td><td>CORRENTE DUPLA 80/2 DID</td><td class="qty-cell">11</td><td><a href="https://wa.me/5547991866317?text=Cotar: Corrente 80/2" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">022794</td><td>ENGRENAGEM TEMPERADA 2.80.16 ETRD2770</td><td class="qty-cell">6</td><td><a href="https://wa.me/5547991866317?text=Cotar: 022794" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">026203</td><td>GUIA LINEAR BLOCO ESFERAS A-65LS SS</td><td class="qty-cell">2</td><td><a href="https://wa.me/5547991866317?text=Cotar: 026203" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">026433</td><td>MANCAL ROLO DUPLO MRD610.A - 22690</td><td class="qty-cell">8</td><td><a href="https://wa.me/5547991866317?text=Cotar: 026433" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">015886</td><td>RETENTOR 80 X 110 X 12 BR 00900</td><td class="qty-cell">6</td><td><a href="https://wa.me/5547991866317?text=Cotar: 015886" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">---</td><td>ROLAMENTO 22214 C3 / 22209 C3</td><td class="qty-cell">22</td><td><a href="https://wa.me/5547991866317?text=Cotar: Rolamentos" class="btn-cotar">Cotar</a></td></tr>
+                            <tr><td class="code-cell">026330</td><td>VEDADOR CONTRA ROLO LATERAL 22690.124</td><td class="qty-cell">10</td><td><a href="https://wa.me/5547991866317?text=Cotar: 026330" class="btn-cotar">Cotar</a></td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -374,152 +337,44 @@
             <!-- SEGURANÇA -->
             <section id="seguranca">
                 <h2><i class="material-icons-round">verified_user</i> Segurança</h2>
-                <div class="alert-box" style="background: rgba(255, 82, 82, 0.1); border-left: 4px solid #ff5252; padding: 25px; border-radius: 4px; display: flex; gap: 20px;">
-                    <i class="material-icons-round" style="color: #ff5252; font-size: 2rem;">warning</i>
-                    <div>
-                        <h4 style="color: #ff5252; margin: 0 0 5px 0;">ATENÇÃO</h4>
-                        <p style="color: #ff5252;">Sempre realize o bloqueio de energia (LOTO) antes de qualquer manutenção.</p>
-                    </div>
+                <div class="alert-danger">
+                    <strong>BLOQUEIO LOTO:</strong> Desligue todas as fontes de energia e aplique cadeados antes de qualquer ajuste. A Tornoaria Zico não se responsabiliza por negligência às normas de segurança.
                 </div>
             </section>
-
-            <!-- BOTÃO INSTALAR APP -->
-            <div id="install-container" style="display:none; text-align:center; margin-top:60px; padding:20px; background:var(--bg-sidebar); border-radius:8px; border:1px solid var(--accent);">
-                <h4 style="color:var(--text-white); margin-bottom:10px;">Instalar Manual ZICO</h4>
-                <p style="font-size:0.9rem;">Tenha acesso rápido e offline no seu celular.</p>
-                <button id="btn-install" style="background:var(--accent); border:none; padding:10px 20px; border-radius:5px; font-weight:bold; cursor:pointer;">
-                    INSTALAR APP
-                </button>
-            </div>
-
-            <!-- RODAPÉ -->
-            <footer style="margin-top: 100px; padding: 40px 0; border-top: 1px solid var(--border); text-align: center; color: #5d748a; font-size: 0.9rem;">
-                <p><strong>TORNOARIA ZICO LTDA</strong> &copy; 2025</p>
-                
-                <div style="margin-top: 20px; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; align-items: center;">
-                    <a href="tel:+554736222020" style="color:var(--text-main); text-decoration:none; display: flex; align-items: center; gap: 5px;">
-                        <i class="material-icons-round" style="color:var(--accent);">call</i> (47) 3622-2020
-                    </a>
-                    
-                    <!-- WHATSAPP VENDAS (6317) -->
-                    <a href="https://wa.me/5547991866317" target="_blank" style="color:var(--text-white); text-decoration:none; background: rgba(37, 211, 102, 0.1); padding: 8px 15px; border-radius: 20px; border: 1px solid #25d366; display: flex; align-items: center; gap: 8px; transition: 0.3s;">
-                        <i class="material-icons-round" style="color: #25d366;">chat</i> 
-                        <span style="color: #25d366; font-weight: bold;">Peças: (47) 99186-6317</span>
-                    </a>
-
-                    <a href="mailto:augusto@tornoariazico.com.br" style="color:var(--text-main); text-decoration:none; display: flex; align-items: center; gap: 5px;">
-                        <i class="material-icons-round" style="color:var(--accent);">email</i> augusto@tornoariazico.com.br
-                    </a>
-                </div>
-            </footer>
 
         </div>
     </main>
 
-    <!-- BOTÃO VOLTAR AO TOPO -->
-    <div id="backToTop" onclick="window.scrollTo(0,0)"><i class="material-icons-round">arrow_upward</i></div>
-
-    <!-- SCRIPT (LÓGICA) -->
-    <script>
-        // 1. MANIFESTO DINÂMICO E APP PWA
-        const manifest = {
-            "name": "Manual ZICO", "short_name": "ZICO Manual", "start_url": ".",
-            "display": "standalone", "background_color": "#0a0b10", "theme_color": "#0a0b10",
-            "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/563/563836.png", "sizes": "192x192", "type": "image/png" }]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
-        document.querySelector('#manifest-placeholder').setAttribute('href', URL.createObjectURL(blob));
-
-        let deferredPrompt;
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault(); deferredPrompt = e;
-            document.getElementById('install-container').style.display = 'block';
-        });
-        document.getElementById('btn-install').addEventListener('click', (e) => {
-            document.getElementById('install-container').style.display = 'none';
-            if(deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
-        });
-
-        // 2. MENU MOBILE
-        function toggleMenu() {
-            document.querySelector('.sidebar').classList.toggle('open');
-            document.querySelector('.sidebar-overlay').classList.toggle('active');
-        }
-        function closeMenuMobile() {
-            if (window.innerWidth <= 900) {
-                document.querySelector('.sidebar').classList.remove('open');
-                document.querySelector('.sidebar-overlay').classList.remove('active');
-            }
-        }
-
-        // 3. INTERATIVIDADE GERAL
-        function openLightbox(el) { 
-            document.getElementById('lightbox-img').src = el.src; 
-            document.getElementById('lightbox').style.display = 'flex'; 
-        }
-        document.getElementById('lightbox').onclick = function(){ this.style.display='none'; }
-
-        function toggle(el) { 
-            el.classList.toggle("active"); 
-            var p = el.nextElementSibling; 
-            p.style.maxHeight = p.style.maxHeight ? null : p.scrollHeight + "px";
-        }
-
-        // 4. SCROLL E ANIMAÇÃO
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
-        });
-        document.querySelectorAll('.img-wrapper').forEach(img => observer.observe(img));
-
-        window.addEventListener('scroll', function() {
-            let current = '';
-            document.querySelectorAll('section').forEach(section => { 
-                if(scrollY >= section.offsetTop - 200) current = section.getAttribute('id'); 
-            });
-            document.querySelectorAll('.nav-item').forEach(link => {
-                link.classList.remove('active');
-                if(link.getAttribute('href').includes(current)) link.classList.add('active');
-            });
-            
-            if (scrollY > 500) document.getElementById('backToTop').classList.add('show');
-            else document.getElementById('backToTop').classList.remove('show');
-        });
-
-        // 5. BUSCA
-        function searchManual() {
-            let input = document.getElementById('searchInput').value.toLowerCase();
-            let container = document.querySelector('.container');
-            document.querySelectorAll('.highlight-text').forEach(span => {
-                span.replaceWith(document.createTextNode(span.textContent));
-            });
-            container.normalize();
-            if (input.length < 3) return;
-            
-            let regex = new RegExp(`(${input})`, "gi");
-            function highlight(node) {
-                if (node.nodeType === 3) {
-                    if (regex.test(node.data)) {
-                        let span = document.createElement('span');
-                        span.innerHTML = node.data.replace(regex, '<span class="highlight-text">$1</span>');
-                        node.replaceWith(span);
-                    }
-                } else if (node.nodeType === 1 && node.className !== 'highlight-text') {
-                    Array.from(node.childNodes).forEach(highlight);
-                }
-            }
-            highlight(container);
-            let first = document.querySelector('.highlight-text');
-            if (first) first.scrollIntoView({behavior: "smooth", block: "center"});
-        }
-    </script>
-
-    <!-- BOTÃO FLUTUANTE DE SUPORTE (FINAL 5021) -->
-    <a href="https://wa.me/5547991865021?text=Olá, preciso de suporte técnico." class="btn-whatsapp-float" target="_blank" title="Suporte Técnico">
-        <svg width="35" height="35" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M18.403 5.633A8.919 8.919 0 0 0 12.053 3c-4.948 0-8.976 4.027-8.978 8.977 0 1.582.413 3.126 1.198 4.488L3 21.116l4.759-1.249a8.981 8.981 0 0 0 4.29 1.093h.004c4.947 0 8.975-4.027 8.977-8.977a8.926 8.926 0 0 0-2.627-6.35m-6.35 13.812h-.003a7.446 7.446 0 0 1-3.798-1.041l-.272-.162-2.824.741.753-2.753-.177-.282a7.448 7.448 0 0 1-1.141-3.971c.002-4.114 3.349-7.461 7.465-7.461a7.413 7.413 0 0 1 5.275 2.188 7.42 7.42 0 0 1 2.183 5.279c-.002 4.114-3.349 7.462-7.461 7.462m4.093-5.589c-.225-.113-1.327-.655-1.533-.73-.205-.075-.354-.112-.504.112-.15.224-.579.73-.71.88-.131.15-.262.169-.486.056-.224-.113-.945-.349-1.802-1.113-.667-.595-1.117-1.329-1.248-1.554-.131-.225-.014-.346.099-.458.101-.1.224-.262.336-.393.112-.131.149-.224.224-.374.075-.15.038-.281-.019-.393-.056-.113-.504-1.214-.69-1.663-.181-.435-.366-.377-.504-.383-.131-.006-.281-.006-.431-.006-.15 0-.393.056-.6.281-.206.225-.787.769-.787 1.876 0 1.106.806 2.174.918 2.324.113.15 1.586 2.42 3.842 3.393.536.231.954.369 1.279.473.536.171 1.024.147 1.409.089.427-.064 1.327-.542 1.514-1.066.187-.524.187-.973.131-1.067-.056-.094-.206-.15-.43-.262"/>
-        </svg>
+    <!-- SUPORTE WHATSAPP (FINAL 5021) -->
+    <a href="https://wa.me/5547991865021?text=Suporte Técnico Tornado 1.4" style="position: fixed; bottom: 20px; right: 20px; background: var(--whatsapp); color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; z-index: 3000; box-shadow: 0 5px 20px rgba(0,0,0,0.5);">
+        <i class="material-icons-round" style="font-size: 30px;">support_agent</i>
     </a>
 
-</body>
+    <script>
+        function toggleMenu() { document.querySelector('.sidebar').classList.toggle('open'); }
+        
+        function searchManual() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let tables = ['pecasTransmissao', 'tableGeral'];
+            
+            document.querySelectorAll('table').forEach(table => {
+                let rows = table.getElementsByTagName('tr');
+                for (let i = 1; i < rows.length; i++) {
+                    rows[i].style.display = rows[i].textContent.toLowerCase().includes(input) ? "" : "none";
+                }
+            });
+        }
 
+        window.addEventListener('scroll', () => {
+            let current = "";
+            document.querySelectorAll("section").forEach((section) => {
+                if (pageYOffset >= section.offsetTop - 150) { current = section.getAttribute("id"); }
+            });
+            document.querySelectorAll(".nav-item").forEach((item) => {
+                item.classList.remove("active");
+                if (item.getAttribute("href") === "#" + current) { item.classList.add("active"); }
+            });
+        });
+    </script>
+</body>
 </html>
